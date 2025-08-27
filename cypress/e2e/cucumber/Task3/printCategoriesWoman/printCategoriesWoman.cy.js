@@ -1,27 +1,26 @@
 /// <reference types="cypress" />
 import { Given, When, Then } from "cypress-cucumber-preprocessor/steps";
+import printCategoriesWomanActions from "../../../../object-model/printCategoriesWoman/Actions.cy";
+import printCategoriesWomanAssertions from "../../../../object-model/printCategoriesWoman/Assertions.cy";
+
+const printCategoriesWomanAction=new printCategoriesWomanActions()
+const printCategoriesWomanAssertion=new printCategoriesWomanAssertions()
+
 
 Given('the user navigated to magento website', () => {
     cy.visit("/")
 });
 
 When('the user click on What\'s New page', () => {
-  cy.contains("span","What's New").click()
+
+  printCategoriesWomanAction.clickOnWhatNew()
+ 
 });
 
 
 
 Then('the user prints all categories in that section', () => {
+  printCategoriesWomanAssertion.printAllCategMeetCondition()
 
-  cy.wait(4000)
   
-
-cy.get('div.categories-menu strong').next('ul.items').first().then(($Categories) =>{
-     for (let i = 0; i <$Categories.length; i++) {
-        cy.wrap($Categories[i]).invoke('text').then((CategoriesName)=>{
-            cy.log(CategoriesName)
-            
-  })  
-}
-})
 })
